@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>타이밍 인형뽑기</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- 배경 장식 -->
+    <div class="bg-stars" id="bgStars"></div>
+
+    <!-- 헤더 -->
+    <header class="header">
+      <div class="header-title">
+        <span class="pixel-art">🎪</span>
+        <h1 class="pixel-font">타이밍 인형뽑기</h1>
+        <span class="pixel-art">🎪</span>
+      </div>
+      <div class="score-board">
+        <div class="score-item">
+          <span class="score-label pixel-font">🪙 코인</span>
+          <span class="score-value pixel-font" id="coinDisplay">100</span>
+        </div>
+        <div class="score-item">
+          <span class="score-label pixel-font">🧸 획득</span>
+          <span class="score-value pixel-font" id="dollCount">0</span>
+        </div>
+        <button class="btn-collection pixel-font" id="openCollection">컬렉션</button>
+      </div>
+    </header>
+
+    <!-- 메인 게임 영역 -->
+    <main class="game-container">
+
+      <!-- 크레인 머신 -->
+      <div class="crane-machine">
+        <div class="machine-top">
+          <div class="machine-lights" id="machineLights"></div>
+          <div class="machine-title pixel-font">✦ GRAB IT! ✦</div>
+        </div>
+
+        <!-- 크레인 영역 -->
+        <div class="crane-area" id="craneArea">
+          <div class="crane-rail"></div>
+          <div class="crane" id="crane">
+            <div class="crane-arm" id="craneArm"></div>
+            <div class="crane-wire" id="craneWire"></div>
+            <div class="crane-claw" id="craneClaw">
+              <div class="claw-part claw-left"></div>
+              <div class="claw-part claw-right"></div>
+            </div>
+          </div>
+          <div class="dolls-container" id="dollsContainer"></div>
+          <div class="grabbed-doll hidden" id="grabbedDoll"></div>
+          <!-- 기계 바닥 -->
+          <div class="machine-floor"></div>
+          <!-- 출구 슬롯 -->
+          <div class="exit-slot">
+            <div class="exit-label pixel-font">GET!</div>
+          </div>
+        </div>
+
+        <!-- 컨트롤 패널 -->
+        <div class="control-panel">
+          <!-- 타이머 디스플레이 -->
+          <div class="timer-display">
+            <div class="target-time-area">
+              <span class="label pixel-font">🎯 목표</span>
+              <div class="target-row">
+                <span class="target-value pixel-font" id="targetTimeDisplay">7.00</span>
+                <span class="label pixel-font">초</span>
+                <button class="btn-small pixel-font" id="randomTargetBtn" title="랜덤 목표시간">🎲</button>
+              </div>
+              <div class="custom-target">
+                <input type="number" id="customTargetInput" min="0.5" max="19.5" step="0.1" placeholder="직접 입력" />
+                <button class="btn-small pixel-font" id="setTargetBtn">SET</button>
+              </div>
+            </div>
+            <div class="current-time-area">
+              <span class="label pixel-font">⏱ 현재</span>
+              <div class="time-value pixel-font" id="currentTimeDisplay">0.00</div>
+            </div>
+          </div>
+
+          <!-- 타이머 바 -->
+          <div class="timer-bar-container">
+            <div class="timer-bar-track">
+              <div class="timer-bar-fill" id="timerBarFill"></div>
+              <div class="target-marker" id="targetMarker"></div>
+              <div class="current-marker-dot" id="currentMarkerDot"></div>
+            </div>
+            <div class="timer-bar-labels">
+              <span class="pixel-font">0</span>
+              <span class="pixel-font">5</span>
+              <span class="pixel-font">10</span>
+              <span class="pixel-font">15</span>
+              <span class="pixel-font">20</span>
+            </div>
+          </div>
+
+          <!-- 버튼 -->
+          <div class="btn-area">
+            <button class="btn-start pixel-font" id="startBtn">▶ START</button>
+            <button class="btn-grab pixel-font" id="grabBtn" disabled>🕹️ GRAB!</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 등급 가이드 -->
+      <aside class="grade-guide">
+        <h3 class="pixel-font">🏆 등급표</h3>
+        <div class="grade-list" id="gradeList"></div>
+        <div class="cost-info pixel-font">1회 = 10 🪙</div>
+      </aside>
+
+    </main>
+
+    <!-- 결과 오버레이 -->
+    <div class="result-overlay hidden" id="resultOverlay">
+      <div class="result-card" id="resultCard">
+        <div class="result-sparks" id="resultSparks"></div>
+        <div class="result-doll-display" id="resultDollDisplay"></div>
+        <div class="result-grade pixel-font" id="resultGrade"></div>
+        <div class="result-diff pixel-font" id="resultDiff"></div>
+        <div class="result-name pixel-font" id="resultName"></div>
+        <button class="btn-next pixel-font" id="nextBtn">▶ 다시하기</button>
+      </div>
+    </div>
+
+    <!-- 인형 컬렉션 패널 -->
+    <div class="collection-overlay hidden" id="collectionOverlay">
+      <div class="collection-panel">
+        <h3 class="pixel-font">🧸 내 컬렉션</h3>
+        <div class="collection-grid" id="collectionGrid"></div>
+        <button class="btn-close-coll pixel-font" id="closeCollection">닫기 ✕</button>
+      </div>
+    </div>
+
+    <!-- 토스트 메시지 -->
+    <div class="toast hidden" id="toast"></div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
